@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>LUXIANO ACCESS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at 30% 30%, #1a0026, #000);
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+/* ANIMOWANE TŁO */
+body::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, #7b00ff, #a200ff, #1a0026);
+    animation: move 8s linear infinite;
+    z-index: -1;
+    opacity: 0.2;
+}
+
+@keyframes move {
+    0% { transform: translate(-25%, -25%) rotate(0deg); }
+    100% { transform: translate(-25%, -25%) rotate(360deg); }
+}
+
+.container {
+    background: rgba(20, 0, 40, 0.85);
+    backdrop-filter: blur(20px);
+    padding: 50px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 40px #a200ff;
+    width: 400px;
+    transform: perspective(1000px) rotateX(5deg);
+    transition: 0.5s;
+}
+
+.container:hover {
+    transform: perspective(1000px) rotateX(0deg) scale(1.02);
+}
+
+h1 {
+    color: #a200ff;
+    margin-bottom: 30px;
+    text-shadow: 0 0 20px #a200ff;
+}
+
+input {
+    padding: 12px;
+    width: 85%;
+    border: none;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 16px;
+    text-align: center;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    background: #7b00ff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 20px #7b00ff;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #a200ff;
+    box-shadow: 0 0 40px #a200ff;
+}
+
+#content {
+    display: none;
+}
+
+.link-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #a200ff;
+    border-radius: 10px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 0 25px #a200ff;
+    transition: 0.3s;
+}
+
+.link-btn:hover {
+    box-shadow: 0 0 50px #a200ff;
+    transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="login">
+        <h1>LUXIANO ACCESS</h1>
+        <input type="password" id="password" placeholder="Podaj hasło">
+        <br>
+        <button onclick="checkPassword()">ENTER</button>
+        <p id="error" style="color:red;"></p>
+    </div>
+
+    <div id="content">
+        <h1>Witaj 👑</h1>
+        <p>Dostęp przyznany</p>
+        <a href="https://guns.lol/glivecomfiveddos" target="_blank" class="link-btn">
+            Przejdź do BIO
+        </a>
+    </div>
+
+</div>
+
+<script>
+function checkPassword() {
+    const correctPassword = "LUXIANO";
+    const userPassword = document.getElementById("password").value;
+
+    if (userPassword === correctPassword) {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("content").style.display = "block";
+    } else {
+        document.getElementById("error").innerText = "Niepoprawne hasło!";
+    }
+}
+</script>
+
+</body>
+</html>
